@@ -171,7 +171,7 @@ int32_t* NAU_ReadAndRemoveOffset(void)
         readValue[i] = NAU7802_Read_ADC();			// Function to read the current sensor value
         adjustedValue[i] = readValue[i] - initialOffsets[i];  // Remove the offset value
         average_value[i] = updateRunningAverage(adjustedValue[i]);
-        //printf("Sensor %d :: Raw value %ld\t, Adjusted value %ld\t, average_value %ld\n", i, readValue[i], adjustedValue[i], average_value[i]);
+        printf("Sensor %d :: Raw value %ld\t, Adjusted value %ld\t, average_value %ld\n", i, readValue[i], adjustedValue[i], average_value[i]);
 
     }
     return average_value;
@@ -189,9 +189,9 @@ int32_t NAU_SumAdjustedValue(void){
     }
 
 
-	//printf("Value 1 : %ld\t Value 2 : %ld\t Value 3 : %ld\t\t Value 4 : %ld\t Sum Value %ld\n",adjustedValue[0],adjustedValue[1],adjustedValue[2],adjustedValue[3],sumAdjustedValue);
-	float gram = sumAdjustedValue*0.004875195;
-	printf("Gram : %.4f\n", gram);
+	printf("Value 1 : %ld\t Value 2 : %ld\t Value 3 : %ld\t\t Value 4 : %ld\t Sum Value %ld\n",adjustedValue[0],adjustedValue[1],adjustedValue[2],adjustedValue[3],sumAdjustedValue);
+	//float gram = sumAdjustedValue*0.004875195;
+	//printf("Gram : %.4f\n", gram);
 
 	return sumAdjustedValue;
 }

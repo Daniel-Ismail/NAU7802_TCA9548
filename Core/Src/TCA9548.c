@@ -18,7 +18,7 @@ void TCA9548_SetChannel(I2C_HandleTypeDef *hi2c, uint8_t channel) {
 
     if (status != HAL_OK) {
         // Handle transmission error
-        printf("I2C Transmission Error: %d\n", status);
+        printf("I2C Transmission Error HAL WRITE MUX: %d\n", status);
     }
 }
 

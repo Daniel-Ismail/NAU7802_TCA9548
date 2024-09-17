@@ -2,8 +2,8 @@
 ../Core/Src/main.c:133:6:NAU_InitializeSensors	16	static
 ../Core/Src/main.c:145:6:NAU_OffsetFinder	16	static
 ../Core/Src/main.c:156:6:NAU_PRINT	16	static
-../Core/Src/main.c:165:10:NAU_ReadAndRemoveOffset	16	static
-../Core/Src/main.c:181:9:NAU_SumAdjustedValue	16	static
+../Core/Src/main.c:165:10:NAU_ReadAndRemoveOffset	24	static
+../Core/Src/main.c:181:9:NAU_SumAdjustedValue	32	static
 ../Core/Src/main.c:211:6:SystemClock_Config	88	static
 ../Core/Src/main.c:266:13:MX_I2C1_Init	8	static
 ../Core/Src/main.c:300:13:MX_USART2_UART_Init	8	static

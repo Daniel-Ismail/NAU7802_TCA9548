@@ -43,7 +43,7 @@ HAL_StatusTypeDef WriteRegister(uint8_t reg, uint8_t value)
 {
     HAL_StatusTypeDef status = HAL_I2C_Mem_Write(&hi2c1, (NAU7802_ADDR << 1), reg, I2C_MEMADD_SIZE_8BIT, &value, 1, 1000);
     if (status != HAL_OK) {
-        printf("I2C Write Error: %d\n", status);
+        printf("I2C Write Error HAL WRITE NAU: %d\n", status);
     }
     return status;
 }
@@ -53,7 +53,7 @@ HAL_StatusTypeDef ReadRegister(uint8_t reg, uint8_t *value)
 {
     HAL_StatusTypeDef status = HAL_I2C_Mem_Read(&hi2c1, (NAU7802_ADDR << 1), reg, I2C_MEMADD_SIZE_8BIT, value, 1, 1000);
     if (status != HAL_OK) {
-        printf("I2C Read Error : %d\n", status);
+        printf("I2C Read Error HAL READ NAU : %d\n", status);
     }
     return status;
 }
