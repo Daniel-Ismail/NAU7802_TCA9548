@@ -1,0 +1,12 @@
+../Core/Src/main.c:82:5:main	1
+../Core/Src/main.c:133:6:NAU_InitializeSensors	2
+../Core/Src/main.c:145:6:NAU_OffsetFinder	2
+../Core/Src/main.c:156:6:NAU_PRINT	2
+../Core/Src/main.c:165:10:NAU_ReadAndRemoveOffset	2
+../Core/Src/main.c:181:9:NAU_SumAdjustedValue	2
+../Core/Src/main.c:211:6:SystemClock_Config	4
+../Core/Src/main.c:266:13:MX_I2C1_Init	2
+../Core/Src/main.c:300:13:MX_USART2_UART_Init	2
+../Core/Src/main.c:333:13:MX_GPIO_Init	1
+../Core/Src/main.c:362:5:_write	1
+../Core/Src/main.c:372:6:Error_Handler	1
