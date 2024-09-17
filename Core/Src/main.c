@@ -121,7 +121,7 @@ int main(void)
 
 	  NAU_ReadAndRemoveOffset();
 	  NAU_SumAdjustedValue();
-	  HAL_Delay(1000);
+	  HAL_Delay(100);
 
     /* USER CODE BEGIN 3 */
   }
