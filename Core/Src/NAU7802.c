@@ -21,6 +21,7 @@
 
 
 #include "nau7802.h"
+#include "stm32f446xx.h"
 
 static uint8_t pu_ctrl_value;
 static uint8_t ctrl1_value;
@@ -36,6 +37,7 @@ static int32_t runningTotal = 0;
 
 
 extern I2C_HandleTypeDef hi2c1;
+extern void Check_I2C_Error();
 
 
 // Function to write to a register
@@ -44,7 +46,9 @@ HAL_StatusTypeDef WriteRegister(uint8_t reg, uint8_t value)
     HAL_StatusTypeDef status = HAL_I2C_Mem_Write(&hi2c1, (NAU7802_ADDR << 1), reg, I2C_MEMADD_SIZE_8BIT, &value, 1, 1000);
     if (status != HAL_OK) {
         printf("I2C Write Error HAL WRITE NAU: %d\n", status);
+        Check_I2C_Error();
     }
+    HAL_Delay(10);
     return status;
 }
 
@@ -54,7 +58,9 @@ HAL_StatusTypeDef ReadRegister(uint8_t reg, uint8_t *value)
     HAL_StatusTypeDef status = HAL_I2C_Mem_Read(&hi2c1, (NAU7802_ADDR << 1), reg, I2C_MEMADD_SIZE_8BIT, value, 1, 1000);
     if (status != HAL_OK) {
         printf("I2C Read Error HAL READ NAU : %d\n", status);
+        Check_I2C_Error();
     }
+    HAL_Delay(10);
     return status;
 }
 
@@ -337,6 +343,40 @@ long NAU7802_InitialOffsetFinder(void) {
 
 	return val;
 
+}
+
+
+void Check_I2C_Error()
+{
+    uint32_t errorCode = HAL_I2C_GetError(&hi2c1); // Get the I2C error flags
+
+    if (errorCode == HAL_I2C_ERROR_NONE) {
+        printf("No error detected.\n");
+    } else {
+        printf("I2C Error Detected: 0x%08lx\n", errorCode);
+
+        if (errorCode & HAL_I2C_ERROR_BERR) {
+            printf("Bus Error.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_ARLO) {
+            printf("Arbitration Lost.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_AF) {
+            printf("Acknowledge Failure.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_OVR) {
+            printf("Overrun/Underrun.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_DMA) {
+            printf("DMA Transfer Error.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_TIMEOUT) {
+            printf("Timeout Error.\n");
+        }
+        if (errorCode & HAL_I2C_ERROR_SIZE) {
+            printf("Size Management Error.\n");
+        }
+    }
 }
 
 

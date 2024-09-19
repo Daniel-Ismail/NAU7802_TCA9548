@@ -87,6 +87,7 @@ void NAU7802_Init(void);
 void NAU7802_PerformInternalOffsetCalibration(void);
 void NAU7802_Disable_Chopper(void);
 long NAU7802_InitialOffsetFinder(void);
+void Check_I2C_Error();
 float Convert_ADC_to_Voltage(int32_t adc_value);
 uint32_t NAU7802_Read_ADC(void);
 int32_t updateRunningAverage(int32_t newValue);

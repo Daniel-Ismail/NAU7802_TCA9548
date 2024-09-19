@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stdio.h"
+#include "stm32f446xx.h"
 
 /* Private includes ----------------------------------------------------------*/
 #include "NAU7802.h"
@@ -109,7 +110,7 @@ int main(void)
 
   /* USER CODE BEGIN 2 */
   NAU_InitializeSensors();
-  NAU_OffsetFinder();
+//  NAU_OffsetFinder();
   NAU_PRINT();
   /* USER CODE END 2 */
 
@@ -168,9 +169,9 @@ int32_t* NAU_ReadAndRemoveOffset(void)
     for (int i = 0; i <= 3; i++)
     {
         TCA9548_SetChannel(&hi2c1, i);
-        readValue[i] = NAU7802_Read_ADC();			// Function to read the current sensor value
-        adjustedValue[i] = readValue[i] - initialOffsets[i];  // Remove the offset value
-        average_value[i] = updateRunningAverage(adjustedValue[i]);
+        readValue[i] = NAU7802_Read_ADC();						// Function to read the current sensor value
+     	adjustedValue[i] = readValue[i] - initialOffsets[i];  	// Remove the offset value
+     	average_value[i] = updateRunningAverage(adjustedValue[i]);
         printf("Sensor %d :: Raw value %ld\t, Adjusted value %ld\t, average_value %ld\n", i, readValue[i], adjustedValue[i], average_value[i]);
 
     }
