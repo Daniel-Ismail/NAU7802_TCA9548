@@ -33,6 +33,8 @@ void TCA9548_SetChannel(I2C_HandleTypeDef *hi2c, uint8_t channel) {
 
         HAL_Delay(1000);
 
+        //Most Important Part
+
         GPIO_InitTypeDef GPIO_InitStruct = {0};
 
             // Configure SCL (GPIOB Pin 8) as output
@@ -76,7 +78,6 @@ void TCA9548_SetChannel(I2C_HandleTypeDef *hi2c, uint8_t channel) {
         // Re-initialize the I2C peripheral
         HAL_I2C_Init(&hi2c1);
         printf("I2C init\n");
-
 
     }
 }
